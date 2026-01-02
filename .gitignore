@@ -1,2 +1,11 @@
+# Root directories
 .turbo
 node_modules
+package-lock.json
+
+# Dependency directories
+**/node_modules/
+**/build/
+**/dist/
+**/coverage/
+**/.turbo/
