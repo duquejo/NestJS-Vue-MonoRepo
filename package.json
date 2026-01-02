@@ -1,0 +1,22 @@
+{
+  "name": "nestjs-react-monorepo",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "check:types": "turbo check-types",
+    "start": "node apps/api/dist/main.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "workspaces": [
+    "apps/*"
+  ],
+  "dependencies": {
+    "turbo": "^2.7.2"
+  },
+  "packageManager": "npm@10.8.2"
+}
