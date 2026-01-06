@@ -13,3 +13,9 @@ export default defineConfig({
     }
   }
 })
+
+
+// curl --request POST \
+//     --header 'content-type: application/json' \
+//     --url http://localhost:3000/graphql \
+//     --data '{"query":"{\r\n  todos {\r\n    id\r\n    description\r\n    done\r\n  }\r\n}"}'
