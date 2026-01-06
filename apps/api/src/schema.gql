@@ -57,7 +57,7 @@ type Mutation {
   update(updateInput: UpdateInput!): Todo!
 
   """Remove a todo item by its ID"""
-  remove(id: Int!): Boolean!
+  remove(id: Int!): Todo!
 }
 
 input CreateInput {

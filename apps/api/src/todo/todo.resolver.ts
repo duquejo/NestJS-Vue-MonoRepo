@@ -49,7 +49,7 @@ export class TodoResolver {
         return this.todoService.update(updateInput.id, updateInput);
     }
 
-    @Mutation(() => Boolean, {
+    @Mutation(() => Todo, {
         name: 'remove',
         description: 'Remove a todo item by its ID'
     })

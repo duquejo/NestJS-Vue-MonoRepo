@@ -64,9 +64,9 @@ export class TodoService {
         return todoToUpdate;
     }
 
-    delete(id: number): boolean {
-        this.findOne(id);
+    delete(id: number): Todo {
+        const todoToRemove = this.findOne(id);
         this.todos = this.todos.filter(t => t.id !== id);
-        return true;
+        return todoToRemove;
     }
 }

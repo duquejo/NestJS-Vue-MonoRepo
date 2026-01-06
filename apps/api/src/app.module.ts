@@ -9,13 +9,15 @@ import { TodoModule } from './todo/todo.module';
 
 @Module({
   imports: [
-    // ServeStaticModule.forRoot({
-    //   rootPath: path.join(__dirname, '../../', 'client/dist'), // Client workspace path
-    // }),
+    ServeStaticModule.forRoot({
+      // Client workspace path
+      rootPath: path.join(__dirname, '../../', 'client/dist'),
+    }),
     GraphQLModule.forRoot<ApolloDriverConfig>({
       driver: ApolloDriver,
       autoSchemaFile: join(process.cwd(), 'src/schema.gql'),
       playground: false,
+      path: '/api/graphql',
       plugins: [
         ApolloServerPluginLandingPageLocalDefault()
       ]
