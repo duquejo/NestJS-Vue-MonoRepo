@@ -13,6 +13,7 @@
             </template>
         </div>
         <div class="card-actions">
+            <h3>Contextual options</h3>
             <button @click="openModal"><span>+</span> add</button>
         </div>
     </div>
@@ -81,21 +82,24 @@ const closeModal = () => {
 </script>
 
 <style scoped>
-.card-container {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 2rem;
-}
-
 .layout {
     display: flex;
     column-gap: 4rem;
 }
 
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.card-actions h3 {
+    display: none;
+}
+
 .card-actions {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
 }
 
 button {
@@ -103,8 +107,13 @@ button {
     flex-direction: column;
     font-weight: lighter;
     letter-spacing: 2px;
+    padding-bottom: 1rem;
     text-transform: capitalize;
     transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #5555558c;
 }
 
 button.success {
@@ -138,5 +147,44 @@ button span {
     background-color: #222;
     color: #fff;
     flex-grow: 1;
+}
+
+@media (max-width: 900px) {
+    .layout {
+        flex-direction: column;
+        row-gap: 2rem;
+    }
+
+    .card-actions {
+        order: 1;
+        position: sticky;
+        top: 0;
+        background-color: #242424;
+        margin: -1px;
+    }
+
+    .card-actions h3 {
+        display: block;
+        margin-top: 1rem;
+        text-align: center;
+        margin-bottom: 0.5rem;
+    }
+
+    .card-actions button {
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        padding-bottom: 0.5rem;
+    }
+
+    .card-actions button span {
+        margin-right: 0.5rem;
+        font-size: inherit;
+    }
+
+    .card-container {
+        order: 2;
+        grid-template-columns: 1fr;
+    }
 }
 </style>
