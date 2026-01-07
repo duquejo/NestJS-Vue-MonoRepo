@@ -6,6 +6,6 @@ export class CreateInput {
     @Field(() => String, { description: 'What needs to be done' })
     @IsString()
     @IsNotEmpty()
-    @MaxLength(20)
+    @MaxLength(50)
     description: string;
 }

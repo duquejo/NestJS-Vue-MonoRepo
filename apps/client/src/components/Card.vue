@@ -1,7 +1,8 @@
 <template>
-    <div class="card effect fadeIn" :class="todoStatus" @click="onClick">
+    <div class="card effect fadeIn" :class="todoStatus" tabindex="0" @click="onClick" @auxclick="onAuxClick"
+        @contextmenu.prevent>
         <h2>{{ description }}</h2>
-        <small>Status <span>{{ todoStatus }}</span></small>
+        <small>Status: <span>{{ todoStatus }}</span></small>
     </div>
 </template>
 
@@ -15,7 +16,8 @@ interface Props {
 }
 
 interface Emits {
-    (e: 'remove', id: number): void;
+    (e: 'click', id: number): void;
+    (e: 'auxclick', id: number): void;
 }
 
 const props = defineProps<Props>();
@@ -23,7 +25,11 @@ const emit = defineEmits<Emits>();
 
 const todoStatus = computed(() => props.done ? 'done' : 'pending');
 
-const onClick = () => emit('remove', props.id);
+const onClick = () => emit('click', props.id);
+const onAuxClick = (e: MouseEvent) => {
+    e.preventDefault();
+    emit('auxclick', props.id)
+};
 </script>
 
 <style scoped>
