@@ -1,19 +1,22 @@
 <template>
+    <h1>TO-DO's list</h1>
     <div class="layout">
         <div class="card-container">
             <template v-if="loading">
-                <CardSkeleton v-for="n in skeletonCount()" :key="n" />
+                <CardSkeleton v-for="n in 5" :key="n" />
             </template>
             <template v-else-if="error">
                 <p>{{ error.message }}</p>
             </template>
             <template v-else>
-                <Card v-for="todo in todos" :key="todo.id" :id="todo.id" :description="todo.description"
+                <Card v-for="todo in result?.todos" :key="todo.id" :id="todo.id" :description="todo.description"
                     :done="todo.done" @click="onToggleTodo" @auxclick="onRemoveTodo" />
             </template>
         </div>
         <div class="card-actions">
             <h3>Contextual options</h3>
+            <Instructions />
+            <Statistics :total="result?.total" :completed="result?.completed" :pending="result?.pending" />
             <button @click="openModal"><span>+</span> add</button>
         </div>
     </div>
@@ -43,8 +46,10 @@ import { useTodos } from '../composables/useTodos';
 import Card from '../components/Card.vue';
 import Modal from '../components/Modal.vue';
 import CardSkeleton from '../components/CardSkeleton.vue';
+import Statistics from '../components/Statistics.vue';
+import Instructions from '../components/Instructions.vue';
 
-const { todos, loading, error, addTodo, removeTodo, addError, updateTodo } = useTodos();
+const { result, loading, error, addTodo, removeTodo, addError, updateTodo } = useTodos();
 
 const newTodo = ref<string>('');
 const showModal = ref<boolean>(false);
@@ -59,7 +64,7 @@ const onAddTodo = () => addTodo({
 });
 
 const onToggleTodo = (id: number) => {
-    const todo = todos.value.find((todo: any) => todo.id === id);
+    const todo = result.value?.todos.find(todo => todo.id === id);
     if (todo) {
         updateTodo({
             updateInput: {
@@ -71,10 +76,7 @@ const onToggleTodo = (id: number) => {
 }
 
 const onRemoveTodo = (id: number) => removeTodo({ removeInput: id });
-const skeletonCount = () => Math.floor(Math.random() * 6) + 5;
-
 const openModal = () => showModal.value = true;
-
 const closeModal = () => {
     newTodo.value = '';
     showModal.value = false;

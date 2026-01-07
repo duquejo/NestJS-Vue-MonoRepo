@@ -34,3 +34,5 @@ export const apolloPlugin = {
         app.provide(DefaultApolloClient, apolloClient);
     },
 };
+
+export { apolloClient };
